@@ -36,143 +36,68 @@
 
 ## 📰 News
 
-- **2026-08-21:** SAFIRE is accepted to EMNLP 2026 as Findings! Project page is now live.
+- **2026-09-07:** The SAFIRE paper is available on [arXiv](https://arxiv.org/abs/2609.07823).
+- **2026-08-31:** The SAFIRE [datasets](#-data) are on Hugging Face.
+- **2026-08-21:** SAFIRE is accepted to EMNLP 2026 as Findings, and the [project page](https://risys-lab.github.io/SAFIRE/) is online.
 
 ## 🔍 Overview
 
-**SAFIRE** (**S**afety-**A**ware **Fi**re-smoke **R**easoning **E**valuation) is the first large-scale benchmark designed to evaluate Multimodal Large Language Models (MLLMs) in safety-critical fire and smoke scenarios.
+SAFIRE tests whether multimodal LLMs understand fire and smoke in context: a house fire is dangerous, a campfire is not, and steam or haze is not smoke.
 
-### Why Context Matters
-> **Current benchmarks often fail to distinguish between critical fires (e.g., Residential scenario fires) and benign ones (e.g., campfires), or misinterpret water vapor, haze, cloud as smoke. SAFIRE is designed to test models' specific context-aware reasoning capabilities on fire and smoke.**
+It has **83K images** from **20 real-world scenarios** and **193K multiple-choice questions** covering **10 reasoning dimensions**, from counting and attributes to intention and human presence.
 
 <p align="center">
-  <img src="assets/safire_windmill.png" alt="SAFIRE Overview" width="50%">
+  <img src="assets/safire_windmill.png" alt="SAFIRE overview: scenarios and reasoning dimensions" width="50%">
 </p>
 
-SAFIRE addresses this by providing:
+### Start Here
 
-* **83K** high-quality images across **20 real-world scenarios**.
-* **193K** Multiple-Choice VQA (MCVQA) pairs.
-* **10 Reasoning Dimensions**:
-
-| | |
-| :--- | :--- |
-| 🔢 **Target Counting** | 🏷️ **Classification** |
-| 🧠 **General Reasoning** | 🔥 **Fire/Smoke Intention** |
-| 😨 **Emotional Response** | 📖 **Linguistic Polysemy** |
-| 👁️ **Fire/smoke Attributes** | 📐 **Spatial Correlation** |
-| 📍 **Position Identification** | 🚫 **Human Presence** |
+| I want to… | Go to |
+| --- | --- |
+| Evaluate a multimodal LLM | [Quick evaluation](#quick-evaluation) |
+| See all evaluation options and the output format | [Evaluation guide](docs/evaluation.md) |
+| Download the data | [Data](#-data) |
 
 ## 📂 Data
 
-### Dataset Statistics
+| Dataset | Contents | Split |
+| --- | --- | --- |
+| [SAFIRE_193K_mcvqa](https://huggingface.co/datasets/RISys-Lab/SAFIRE_193K_mcvqa) | 193K multiple-choice questions | `test` |
+| [SAFIRE_83K](https://huggingface.co/datasets/RISys-Lab/SAFIRE_83K) | 83K images with captions and scenario labels | `train` |
 
-The dataset is categorized into **5 Groups** and **20 Scenarios**:
+The 20 scenarios fall into five groups:
 
 | Group | Scenarios |
-| :--- | :--- |
-| 🌿 **Natural Phenomena** | Grassland, Volcano, Forest, Meteor |
-| 🏭 **Industrial Operations** | Aerospace assets, Flare stack, Metal forging  |
-| ⚠️ **Accident Incidents** | Residential fire, Explosion, Vehicle fire|
-| 🎆 **Recreational Activities** | Firework, SkyLantern, Barbecue, Campfire, Torch |
-| 🕯️ **Civil Controlled Scenes** | Waste disposal, Gas stove, Incense burning, Candle, Smoking |
-
-### Available Datasets
-
-The SAFIRE benchmark consists of multiple datasets hosted on Hugging Face. The evaluation script automatically downloads the requested subset/split.
-
-  - **[RISys-Lab/SAFIRE_193K_mcvqa](https://huggingface.co/datasets/RISys-Lab/SAFIRE_193K_mcvqa)** (193K Multiple Choice QA)
-    - **Subset**: `mcqa`
-    - **Split**: `test`
-
-  - **[RISys-Lab/SAFIRE_83K](https://huggingface.co/datasets/RISys-Lab/SAFIRE_83K)** (83K Images with Captions and Scenario
-  Categories)
-    - **Subset**: `data`
-    - **Split**: `train`
-
-<!-- > More datasets will be added soon. -->
+| --- | --- |
+| Natural phenomena | Grassland, volcano, forest, meteor |
+| Industrial operations | Aerospace assets, flare stack, metal forging |
+| Accidents | Residential fire, explosion, vehicle fire |
+| Recreation | Firework, sky lantern, barbecue, campfire, torch |
+| Controlled everyday fires | Waste disposal, gas stove, incense burning, candle, smoking |
 
 ## 🚀 Getting Started
 
-### Installation
+```bash
+git clone https://github.com/RISys-Lab/SAFIRE.git
+cd SAFIRE
+conda create -n safire python=3.10
+conda activate safire
+pip install -r requirements.txt
+```
 
-1.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/RISys-Lab/SAFIRE.git
-    cd SAFIRE
-    ```
-
-2.  **Create a virtual environment:**
-    ```bash
-    conda create -n safire python=3.10
-    conda activate safire
-    ```
-
-3.  **Install dependencies:**
-    We utilize `vLLM` for efficient MLLM inference.
-    ```bash
-    pip install -r requirements.txt
-    ```
-
-    > [!NOTE]
-    > Different hardware configurations may require specific vLLM installation steps or arguments. Please refer to the [official vLLM documentation](https://docs.vllm.ai/en/latest/) for detailed instructions tailored to your hardware.
+SAFIRE uses vLLM for inference. Some GPUs need extra steps, described in the [vLLM documentation](https://docs.vllm.ai/en/latest/).
 
 ## 🧪 Evaluation
 
-### MLLM Evaluation
+### Quick Evaluation
 
-To evaluate MLLMs on SAFIRE, use the `safire/evaluate_mllm.py` script. You can run it as a module:
+The script downloads the data and scores the model:
+
 ```bash
-python -m safire.evaluate_mllm --model <model_name> --batch_size <batch_size> --output_dir <output_dir>
+python -m safire.evaluate_mllm --model Qwen/Qwen2.5-VL-7B-Instruct --output_dir ./outputs
 ```
 
-- `model_name`: The name of the MLLM to evaluate. This should be a Hugging Face model name that can be loaded using vLLM (e.g., `Qwen/Qwen2.5-VL-7B-Instruct`).
-- `batch_size`: The batch size to use for inference (default: `128`).
-- `output_dir`: The directory to save the output JSONL file (default: `./outputs`).
-- **Note**: The `safire.evaluate_mllm` script supports **all parameters** provided by `vLLM`. You can pass any `vLLM` configuration arguments (e.g., `--tensor-parallel-size`, `--gpu-memory-utilization`) directly.
-
-> If the model cannot fit on a single GPU, please use `--tensor-parallel-size` to specify the tensor parallelism (see [vLLM documentation](https://docs.vllm.ai/en/latest/) for more details).
-
-<details>
-<summary><b>Evaluation Output Format</b> (Click to expand)</summary>
-
-The evaluation script generates a JSON file named `<model_name>_<timestamp>-results.json` in the specified `output_dir`. This file allows for in-depth analysis of model performance.
-
-**Example Output:**
-
-```json
-{
-    "model": "Qwen/Qwen2.5-VL-7B-Instruct",
-    "timestamp": "20251212_153000",
-    "overall_accuracy": 58.6,
-    "total_samples": 224000,
-    "scenario_accuracy": {
-        "House Fire": {
-            "accuracy": 61.7,
-            "correct": ...,
-            "count": ...
-        },
-        ...
-    }
-}
-```
-
-This output structure facilitates tracking performance metrics across different models and specific scenarios.
-</details>
-
-### Vision-Language Encoder Evaluation
-<!-- > Fine-tuned domain specific [FireCLIP](https://huggingface.co/fesvhtr/FireCLIP-ViT-L14-336) can be found in our Hugging Face repo. -->
-
-To conduct scenario-wise `zero-shot` inference, use `safire/evaluate_mme_zero.py`.
-```bash
-python safire/evaluate_mme_zero.py --model <model_name> --output "./result.xlsx" --dataset "RISys-Lab/SAFIRE_IMG" --data_dir "safire_11K" --split "train" 
-```
-
-To conduct scenario-wise `few-shot` inference, use `safire/evaluate_mme_few.py`. 
-```bash
-python safire/evaluate_mme_few.py --model <model_name> --output "./result.xlsx" --few_shot_percent 0.03 --min_train_per_class 5 --min_images_per_class 10 --dataset "RISys-Lab/SAFIRE_IMG" --data_dir "safire_11K" --split "train"
-```
-  
+See the [evaluation guide](docs/evaluation.md) for multi-GPU options, the output format and CLIP-style encoders.
 
 ## 📝 Citation
 
