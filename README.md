@@ -11,6 +11,7 @@
   <a href="https://arxiv.org/abs/2609.07823"><img src="https://img.shields.io/badge/Paper-arXiv-B31B1B?style=flat-square&logo=arxiv&logoColor=white" alt="Paper: arXiv"></a>
   <a href="https://risys-lab.github.io/SAFIRE"><img src="https://img.shields.io/badge/Project-Page-2E8B57?style=flat-square&logo=googlechrome&logoColor=white" alt="Project: Page"></a>
   <a href="https://huggingface.co/collections/RISys-Lab/safire-datasets-benchmarks-and-model"><img src="https://img.shields.io/badge/Datasets-Hugging%20Face-E08A00?style=flat-square&logo=huggingface&logoColor=white" alt="Datasets: Hugging Face"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-6E7781?style=flat-square" alt="License: Apache 2.0"></a>
 </p>
 
 <p>Pengfei Li<sup>1</sup>, Naufal Suryanto<sup>1</sup>, Sicheng Zhang<sup>1</sup>, Mohammad Alsharid<sup>1</sup>, Muzammal Naseer<sup>1,2</sup></p>
@@ -23,7 +24,8 @@
   <a href="#-data">Data</a> &nbsp;•&nbsp;
   <a href="#-getting-started">Getting&nbsp;Started</a> &nbsp;•&nbsp;
   <a href="#-evaluation">Evaluation</a> &nbsp;•&nbsp;
-  <a href="#-citation">Citation</a>
+  <a href="#-citation">Citation</a> &nbsp;•&nbsp;
+  <a href="#-license">License</a>
 </p>
 
 </div>
@@ -179,6 +181,10 @@ If you find SAFIRE useful in your research, please consider citing our paper:
   year={2026}
 }
 ```
+
+## 📜 License
+
+The code in this repository is licensed under the [Apache License 2.0](LICENSE). Datasets hosted on Hugging Face are covered by the terms on their own pages.
 
 ---
 
